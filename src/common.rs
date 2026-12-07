@@ -2533,7 +2533,14 @@ pub fn apply_wit_builtin_settings() {
             WIT_RENDEZVOUS_SERVER.to_owned(),
         );
         overwrite_settings.insert(keys::OPTION_KEY.to_owned(), WIT_RS_PUB_KEY.to_owned());
+        // Nooit zelf bijwerken: een update van RustDesk installeert de gewone RustDesk,
+        // zonder W-IT-server en -sleutel. Nieuwe versies brengt W-IT zelf uit.
+        overwrite_settings.insert(keys::OPTION_ALLOW_AUTO_UPDATE.to_owned(), "N".to_owned());
     }
+    config::OVERWRITE_LOCAL_SETTINGS
+        .write()
+        .unwrap()
+        .insert(keys::OPTION_ENABLE_CHECK_UPDATE.to_owned(), "N".to_owned());
     {
         let mut builtin_settings = config::BUILTIN_SETTINGS.write().unwrap();
         builtin_settings.insert(
